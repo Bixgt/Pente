@@ -118,7 +118,8 @@ html, body { overflow-x: clip; }     /* el marco de los tableros con arte puede 
 
 /* Selector de tablero */
 .themes { display: flex; gap: 10px; }
-.theme-opt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; min-height: 48px; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; font-weight: 600; }
+.theme-opt .newb { top: 4px; right: 4px; font-size: 10px; min-width: 0; height: 18px; line-height: 18px; padding: 0 6px; } .theme-opt.is-new, .gem-opt.is-new { border-color: #ffd23f; } .gem-opt .newb.dot { top: -4px; right: -4px; width: 12px; height: 12px; min-width: 0; padding: 0; border-radius: 50%; }
+.theme-opt { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; min-height: 48px; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; font-weight: 600; }
 .theme-opt[aria-pressed="true"] { border-color: var(--accent); }
 .theme-opt .swatch { position: relative; width: 100%; height: 44px; border-radius: 8px; display: block; overflow: hidden; }
 .theme-opt .swatch i { position: absolute; top: 12px; width: 20px; height: 20px; border-radius: 50%; }
@@ -1881,7 +1882,7 @@ button.ttl-chip.rk5[aria-pressed="true"] { background: linear-gradient(135deg, #
       </div>
       <button type="button" class="sq sq-av" id="btnProfile"><span id="avEmoji"></span><b class="newb" id="nwProfile" hidden></b></button>
     </div>
-    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.19</p></div>
+    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.20</p></div>
     <button type="button" class="chip" id="menuDaily"></button>
     <button type="button" class="chip evchip" id="menuEvent" hidden></button>
     <button type="button" class="xpmini" id="menuXp"><span class="xp-lv" id="mxLv"></span><span class="xpbar"><i id="mxFill"></i></span><span class="xp-txt" id="mxTxt"></span></button>
@@ -12503,6 +12504,8 @@ window.NEON_BREAK = {
     for (l = (s.p | 0) + 1; l <= lv; l++) pa += XP.partsAt(l).length;
     return { cz: cz, pa: pa };
   }
+  var czSince = null;                                               // hasta qué nivel ya habías visto fichas y tableros en Personalizar (lo destrabado después se marca NUEVO)
+  function czNew(lv) { return czSince != null && lv > 1 && lv > czSince; }
   function nwSeen(k) { var s = nwLoad() || { c: nwLevel(), p: nwLevel() }; s[k] = nwLevel(); nwSave(s); newRender(); }
   function newRender() {
     var n = nwCounts(), set = function (id, v) { var e = $(id); if (!e) return; e.hidden = !v; if (v) e.textContent = '+' + v; };
@@ -13174,6 +13177,7 @@ window.NEON_BREAK = {
         b.style.background = 'radial-gradient(circle at 35% 30%,' + rgba(gm.light, 1) + ',' + rgba(gm.base, 1) + ' 55%,' + rgba(gm.dark, 1) + ')';
         b.setAttribute('aria-pressed', String(cfg['gem' + p] === gm.id));
         var glock = !XP.gemOk(gm.id, myLevel().level);
+        if (!glock && czNew(XP.GEM_LEVEL[gm.id] | 0)) { b.classList.add('is-new'); b.appendChild(el('span', 'newb dot', '')); b.title = t('gem.' + gm.id) + ' · ' + t('av.new'); }
         if (glock) { b.classList.add('locked'); b.title = t('xp.unlockAt', { n: XP.GEM_LEVEL[gm.id] }); b.setAttribute('aria-disabled', 'true'); }
         b.addEventListener('click', function () {
           if (glock) return;
@@ -13908,6 +13912,7 @@ window.NEON_BREAK = {
         b.classList.add('locked'); b.setAttribute('aria-disabled', 'true'); b.title = maint ? t('xp.maint') : t('xp.unlockAt', { n: blv });
         var lk = document.createElement('em'); lk.className = 'lk' + (maint ? ' maint' : ''); lk.textContent = maint ? '🔧 ' + t('xp.maint') : '🔒 ' + (byDate ? t('xp.opensOn', { d: fmtOpen(XP.boardOpensAt(th.id)) }) : t('xp.lvShort', { n: blv })); sw.appendChild(lk);
       }
+      if (!blk && czNew(blv)) { b.classList.add('is-new'); b.appendChild(el('span', 'newb', t('av.new'))); }
       b.addEventListener('click', function () { if (blk) { sfx('error'); buzz([30]); return; } themeUserPicked = true; setTheme(th.id); markPrefs(); });
       box.appendChild(b);
     });
@@ -17038,7 +17043,7 @@ window.NEON_BREAK = {
   $('btnSettings').addEventListener('click', function () { openCfg(false); });
   $('btnGameCfg').addEventListener('click', function () { openCfg(true); });
   var czFrom = 'menuOverlay';
-  function openCustomize(from) { nwSeen('c'); if (from === 'settingsOverlay' && !cfgFromGame) from = SIB[cfgBack] ? 'menuOverlay' : cfgBack; czFrom = from; syncCfgUi(); open('customizeOverlay'); }
+  function openCustomize(from) { var ns1 = nwLoad(); czSince = ns1 && ns1.c != null ? ns1.c | 0 : nwLevel(); nwSeen('c'); try { buildGemPickers(); buildThemePicker(); } catch (e) {} if (from === 'settingsOverlay' && !cfgFromGame) from = SIB[cfgBack] ? 'menuOverlay' : cfgBack; czFrom = from; syncCfgUi(); open('customizeOverlay'); }
   $('btnCustomize').addEventListener('click', function () { openCustomize('menuOverlay'); });
   $('btnToCustom').addEventListener('click', function () { openCustomize('settingsOverlay'); });
   $('btnCustomizeBack').addEventListener('click', function () { open(czFrom); });
