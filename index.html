@@ -857,6 +857,7 @@ html[data-theme="halloween"] .brand h1::before, html[data-theme="halloween"] .br
 .board li .pos { font-weight: 800; text-align: center; opacity: .85; }
 .board li .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .board li .val { opacity: .85; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 520px) { .board li { grid-template-columns: 2.2em minmax(0, 1fr); row-gap: 2px; } .board li .val { grid-column: 2; font-size: 12px; white-space: normal; } }
 .board li.none { opacity: .6; }
 .board li.gap { display: block; text-align: center; background: none; border: none; opacity: .6; padding: 2px; }
 #boardTabs.btns { display: flex; flex-direction: row; gap: 8px; }
@@ -1880,7 +1881,7 @@ button.ttl-chip.rk5[aria-pressed="true"] { background: linear-gradient(135deg, #
       </div>
       <button type="button" class="sq sq-av" id="btnProfile"><span id="avEmoji"></span><b class="newb" id="nwProfile" hidden></b></button>
     </div>
-    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.18</p></div>
+    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.19</p></div>
     <button type="button" class="chip" id="menuDaily"></button>
     <button type="button" class="chip evchip" id="menuEvent" hidden></button>
     <button type="button" class="xpmini" id="menuXp"><span class="xp-lv" id="mxLv"></span><span class="xpbar"><i id="mxFill"></i></span><span class="xp-txt" id="mxTxt"></span></button>
@@ -11858,10 +11859,10 @@ window.NEON_BREAK = {
   }
   function dailyEnd() {
     recorded = endSeen = true; dailyGrant();
-    $('endText').textContent = dailyResultText(); updateRematchUi(); renderEndXp(); cmtRender(); open('endOverlay');
+    $('endScore').hidden = true; $('endText').textContent = dailyResultText(); updateRematchUi(); renderEndXp(); cmtRender(); open('endOverlay');
     if (!daily.result) setTimeout(function () { if (daily.active && !daily.result && daily.net) dailyHello(); }, 2500);     // el resultado no llegó: se vuelve a pedir
   }
-  function dailyEndRefresh() { if ($('endOverlay').classList.contains('open')) { dailyGrant(); $('endText').textContent = dailyResultText(); updateRematchUi(); renderEndXp(); cmtRender(); } }
+  function dailyEndRefresh() { if ($('endOverlay').classList.contains('open')) { dailyGrant(); $('endScore').hidden = true; $('endText').textContent = dailyResultText(); updateRematchUi(); renderEndXp(); cmtRender(); } }
   function dailyShare() {
     var r = daily.result || (daily.info && daily.info.result), i = daily.info; if (!r || !i) return;
     var a = { moves: r.moves, time: fmtMs(r.ms) };
