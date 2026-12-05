@@ -789,7 +789,7 @@ html[data-theme="galaxia"] { --spr: hue-rotate(151deg); }
 /* Menú principal rediseñado: Jugar grande, Torneos y Clubes destacados, el resto en 2 columnas */
 #menuOverlay .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #menuOverlay .btns .btn { min-width: 0; min-height: 56px; }
-#menuOverlay .btns #btnResume, #menuOverlay .btns #btnPlay, #menuOverlay .btns #btnFeedback, #menuOverlay .btns #btnInstall { grid-column: 1 / -1; }
+#menuOverlay .btns #btnResume, #menuOverlay .btns #btnPlay, #menuOverlay .btns #btnFeedback, #menuOverlay .btns #btnInstall, #menuOverlay .btns #btnSupport { grid-column: 1 / -1; }
 #menuOverlay .btns:has(#btnClubs[hidden]) #btnTourn { grid-column: 1 / -1; }
 #menuOverlay .btns #btnPlay { min-height: 80px; font-size: 26px; font-weight: 800; border-radius: 22px; border: 1px solid var(--accent); box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), var(--panel) 70%); color: var(--text); }
 #menuOverlay .btns #btnPlay .mi { width: 38px; height: 38px; color: var(--accent); }
@@ -1882,7 +1882,7 @@ button.ttl-chip.rk5[aria-pressed="true"] { background: linear-gradient(135deg, #
       </div>
       <button type="button" class="sq sq-av" id="btnProfile"><span id="avEmoji"></span><b class="newb" id="nwProfile" hidden></b></button>
     </div>
-    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.20</p></div>
+    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.21</p></div>
     <button type="button" class="chip" id="menuDaily"></button>
     <button type="button" class="chip evchip" id="menuEvent" hidden></button>
     <button type="button" class="xpmini" id="menuXp"><span class="xp-lv" id="mxLv"></span><span class="xpbar"><i id="mxFill"></i></span><span class="xp-txt" id="mxTxt"></span></button>
@@ -1897,6 +1897,7 @@ button.ttl-chip.rk5[aria-pressed="true"] { background: linear-gradient(135deg, #
       <button class="btn" id="btnCustomize"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-2.5 0-4 1.6-4 4 0 1.5-.8 2.6-2 3 3.5 1 8 .5 8-3.5"/></svg><span class="ml" data-i18n="cz.title"></span><b class="badge nw" id="nwCust" hidden></b><svg class="mc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button class="btn" id="btnFeedback"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="ml" data-i18n="fb.btn"></span><svg class="mc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button class="btn" id="btnInstall" hidden><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span class="ml" data-i18n="inst.btn"></span><svg class="mc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="btn" id="btnSupport"><svg class="mi" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4a4.9 4.9 0 0 1 7-6.9l.5.5.5-.5a4.9 4.9 0 0 1 7 6.9z"/></svg><span class="ml" data-i18n="sup.btn"></span><svg class="mc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </div>
@@ -8550,6 +8551,7 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
   'use strict';
   Object.assign(root.I18n.STRINGS.es, {
     'fb.btn': 'Reportar error o enviar sugerencia',
+    'sup.btn': 'Apoyá Pente',
     'fb.title': 'Reportar error o sugerencia',
     'fb.sub': '¿Encontraste un error o se te ocurrió algo para agregar? Contanos acá y lo leemos.',
     'fb.kind': '¿Qué es?',
@@ -8595,6 +8597,7 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
   'use strict';
   Object.assign(root.I18n.STRINGS.en, {
     'fb.btn': 'Report a bug or suggest an idea',
+    'sup.btn': 'Support Pente',
     'fb.title': 'Report a bug or suggestion',
     'fb.sub': 'Found a bug or have an idea? Tell us here and we will read it.',
     'fb.kind': 'What is it?',
@@ -12581,6 +12584,7 @@ window.NEON_BREAK = {
   function updateInstallBtn() { $('btnInstall').hidden = isStandalone(); }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; updateInstallBtn(); });
   window.addEventListener('appinstalled', function () { installEvt = null; updateInstallBtn(); });
+  $('btnSupport').addEventListener('click', function () { try { window.open('https://link.mercadopago.com.ar/pentegt', '_blank', 'noopener'); } catch (e) { location.href = 'https://link.mercadopago.com.ar/pentegt'; } });
   $('btnInstall').addEventListener('click', function () {
     if (installEvt) {                                         // Android / PC con Chrome o Edge: instala directo
       var ev = installEvt; installEvt = null;
