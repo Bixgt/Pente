@@ -1882,7 +1882,7 @@ button.ttl-chip.rk5[aria-pressed="true"] { background: linear-gradient(135deg, #
       </div>
       <button type="button" class="sq sq-av" id="btnProfile"><span id="avEmoji"></span><b class="newb" id="nwProfile" hidden></b></button>
     </div>
-    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.21</p></div>
+    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.23</p></div>
     <button type="button" class="chip" id="menuDaily"></button>
     <button type="button" class="chip evchip" id="menuEvent" hidden></button>
     <button type="button" class="xpmini" id="menuXp"><span class="xp-lv" id="mxLv"></span><span class="xpbar"><i id="mxFill"></i></span><span class="xp-txt" id="mxTxt"></span></button>
@@ -2263,6 +2263,7 @@ button.ttl-chip.rk5[aria-pressed="true"] { background: linear-gradient(135deg, #
     <section class="tabpanel" id="tab-sound" role="tabpanel">
       <div class="cfg-item"><label class="check"><input type="checkbox" id="optSound"><svg class="ci" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span><span class="ct" data-i18n="cfg.sound"></span><small data-i18n="cfg.soundHint"></small></span></label>
         <div class="field"><label class="lbl" for="cfgVolume"><span data-i18n="cfg.volume"></span> <b id="cfgVolumeVal"></b></label><input type="range" id="cfgVolume" min="0" max="100" step="5"></div></div>
+      <div class="cfg-item"><label class="check"><input type="checkbox" id="optMenuSnd"><svg class="ci" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h3l2-6 4 12 2-6h3"/></svg><span><span class="ct" data-i18n="cfg.menuSnd"></span><small data-i18n="cfg.menuSndHint"></small></span></label></div>
       <div class="cfg-item"><label class="check"><input type="checkbox" id="optMusic"><svg class="ci" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg><span><span class="ct" data-i18n="mus.on"></span><small data-i18n="mus.hint"></small></span></label>
         <div class="field"><label class="lbl" for="cfgMusicVol"><span data-i18n="mus.volume"></span> <b id="cfgMusicVolVal"></b></label><input type="range" id="cfgMusicVol" min="0" max="100" step="5"></div></div>
       <div class="cfg-item"><label class="check"><input type="checkbox" id="optVibrate"><svg class="ci" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M1.5 11v2"/><path d="M22.5 11v2"/></svg><span><span class="ct" data-i18n="cfg.vibrate"></span><small data-i18n="cfg.vibrateHint"></small></span></label></div>
@@ -5974,6 +5975,8 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
       'cfg.tab.game': 'Juego',
       'cfg.sound': 'Efectos de sonido',
       'cfg.soundHint': 'Sonidos al poner fichas, capturar y ganar.',
+      'cfg.menuSnd': 'Sonidos del menú',
+      'cfg.menuSndHint': 'Un tic al pasar por un botón y otro al tocarlo.',
       'cfg.volume': 'Volumen',
       'cfg.vibrate': 'Vibración',
       'cfg.vibrateHint': 'Un toquecito al jugar. Solo en celulares Android',
@@ -6345,6 +6348,8 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
       'cfg.tab.game': 'Game',
       'cfg.sound': 'Sound effects',
       'cfg.soundHint': 'Placeholder sounds for placing, capturing and winning.',
+      'cfg.menuSnd': 'Menu sounds',
+      'cfg.menuSndHint': 'A soft tick on hover and a chime on tap.',
       'cfg.volume': 'Volume',
       'cfg.vibrate': 'Vibration',
       'cfg.vibrateHint': 'A small buzz when you play. Android phones only; iPhone doesn\'t allow it.',
@@ -9772,6 +9777,10 @@ window.PENTE_SAMPLES = { playaPlace2: 'data:audio/mpeg;base64,//uURAAAAAAAAAAAAA
     // alerta del reloj: cada segundo cuando al que juega le quedan 10 s o menos (más agudo y doble con 5 s o menos)
     squash: function () { tone(150, 0, 0.09, 'square', 0.26, 0); tone(70, 0, 0.14, 'sawtooth', 0.24, 0.03); },
     tick:  function () { tone(1180, 0, 0.07, 'triangle', 0.2, 0); },
+    // menú: pasar por encima (muy suave), confirmar (dos notas que suben) y volver (dos notas que bajan)
+    uiHover: function () { tone(700, 900, 0.035, 'sine', 0.09, 0); },
+    uiOk:    function () { tone(350, 900, 0.13, 'sine', 0.2, 0); },
+    uiBack:  function () { tone(800, 300, 0.14, 'sine', 0.18, 0); },
     tick2: function () { tone(1760, 0, 0.09, 'triangle', 0.26, 0); tone(1760, 0, 0.09, 'triangle', 0.22, 0.12); },
     notify: function () { tone(988, 0, 0.22, 'sine', 0.13, 0); tone(1319, 0, 0.45, 'sine', 0.13, 0.11); tone(1976, 0, 0.3, 'sine', 0.03, 0.11); },
     levelup: function () { tone(784, 0, 0.5, 'sine', 0.16, 0); tone(1175, 0, 0.7, 'sine', 0.15, 0.13); tone(1568, 0, 0.6, 'sine', 0.05, 0.13); tone(2349, 0, 0.35, 'sine', 0.025, 0.26); }
@@ -11352,6 +11361,34 @@ window.NEON_BREAK = {
   function centerIdx() { return (boardN() - 1) / 2; }
   function sfx(name, opt) { if (window.PenteSound) window.PenteSound.play(name, opt); }
   function buzz(ms) { if (window.PenteSound) window.PenteSound.buzz(ms); }
+  /* Sonidos del menú: suena suave al pasar el mouse / enfocar con teclado (en el celu no hay «pasar por encima»), y al tocar suena confirmar o volver. */
+  var menuSnd = true; try { menuSnd = localStorage.getItem('pente.menusnd') !== '0'; } catch (e) {}
+  var MENU_SEL = 'button, .btn, .cust-opt, .tab, summary, [role="button"], [role="tab"]', MENU_BACK = /(Back|Close|Cancel|Exit|Leave)$|^(dlg|inv|ch)No$/;
+  var menuGesture = false, menuLastEl = null, menuLastAt = 0;
+  function menuTarget(e) {
+    var t = e.target && e.target.closest ? e.target.closest(MENU_SEL) : null;
+    if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true' || t.classList.contains('locked') || !t.closest('.overlay')) return null;
+    return t;
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, function () { menuGesture = true; }, { capture: true, passive: true }); });
+  document.addEventListener('pointerover', function (e) {
+    if (!menuSnd || !menuGesture || (e.pointerType !== 'mouse' && e.pointerType !== 'pen')) return;
+    var t = menuTarget(e); if (!t || t === menuLastEl || (e.relatedTarget && t.contains(e.relatedTarget))) return;
+    var now = Date.now(); menuLastEl = t; if (now - menuLastAt < 45) return; menuLastAt = now; sfx('uiHover');
+  }, true);
+  document.addEventListener('pointerout', function (e) { if (menuLastEl && !(e.relatedTarget && menuLastEl.contains(e.relatedTarget))) menuLastEl = null; }, true);
+  document.addEventListener('focusin', function (e) {
+    if (!menuSnd || !menuGesture) return;
+    var t = menuTarget(e); if (!t || t === menuLastEl) return;
+    try { if (!t.matches(':focus-visible')) return; } catch (x) { return; }
+    menuLastEl = t; sfx('uiHover');
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (!menuSnd) return;
+    var t = menuTarget(e); if (!t || t.closest('.theme-opt, .gem-opt')) return;      // esos ya suenan con su propio «pick»
+    var ik = t.getAttribute('data-i18n') || ((t.querySelector && t.querySelector('[data-i18n]')) || { getAttribute: function () { return ''; } }).getAttribute('data-i18n') || '';
+    sfx((t.getAttribute('data-snd') === 'back' || MENU_BACK.test(t.id || '') || /\.(back|close|cancel|exit|no|leave)$/.test(ik)) ? 'uiBack' : 'uiOk');
+  }, true);
   var LEVELS_OK = ['beginner', 'easy', 'medium', 'hard', 'goody'];
   var ai = { active: false, level: 'medium', human: 1, bot: 2, timer: 0, token: 0, thinking: false, four: false, botSeats: {} };   // rival offline
   var replayBusy = false; // true mientras se dibuja un cuadro del video (render no toca la pantalla real)
@@ -16999,6 +17036,7 @@ window.NEON_BREAK = {
     document.querySelectorAll('input[type=checkbox][data-cfg]').forEach(function (i) { i.checked = !!cfg[i.getAttribute('data-cfg')]; });
     $('confirmHint').textContent = confirmHintText();
     $('optSound').checked = S ? S.isEnabled() : false;
+    $('optMenuSnd').checked = menuSnd;
     $('optVibrate').checked = S ? S.vibrateOn() : false;
     var vol = S ? Math.round(S.getVolume() * 100) : 0;
     $('cfgVolume').value = vol; $('cfgVolumeVal').textContent = vol + '%';
@@ -17021,6 +17059,7 @@ window.NEON_BREAK = {
   document.querySelectorAll('input[type=checkbox][data-cfg]').forEach(function (i) {
     i.addEventListener('change', function () { var k = i.getAttribute('data-cfg'); cfg[k] = i.checked; cfgChanged(k); });
   });
+  $('optMenuSnd').addEventListener('change', function () { menuSnd = $('optMenuSnd').checked; try { localStorage.setItem('pente.menusnd', menuSnd ? '1' : '0'); } catch (e) {} if (menuSnd) sfx('uiOk'); });
   $('optSound').addEventListener('change', function () { if (!S) return; S.setEnabled($('optSound').checked); syncCfgUi(); sfx('place'); sxQuiet(); });
   $('optMusic').addEventListener('change', function () { if (!window.PenteMusic) return; window.PenteMusic.setEnabled($('optMusic').checked); syncCfgUi(); });
   $('cfgMusicVol').addEventListener('input', function () { if (!window.PenteMusic) return; window.PenteMusic.setVolume($('cfgMusicVol').value / 100); $('cfgMusicVolVal').textContent = $('cfgMusicVol').value + '%'; });
