@@ -1428,6 +1428,7 @@ html[data-theme="galaxia"] #menuOverlay .brand h1 { text-shadow: 0 2px 18px rgba
 .tr-top { display: flex; gap: 14px; align-items: center; }
 .tr-tx { min-width: 0; display: flex; flex-direction: column; gap: 3px; } .tr-tx b { font-size: 15.5px; line-height: 1.2; } .tr-tx small { opacity: .75; line-height: 1.3; }
 .tr-bar { height: 8px; margin: 0; } .tr-bar i { display: block; height: 100%; }
+.tr-pct { display: block; margin-top: 5px; font-size: 11.5px; opacity: .78; }
 .tr-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
 .tr-tiers { display: flex; gap: 6px; align-items: center; margin-top: 2px; } .tr-tiers .mdl { cursor: help; }
 .tr-card.soon { align-items: center; text-align: center; background: linear-gradient(165deg, color-mix(in srgb, var(--rk) 16%, var(--panel)), var(--panel)); border-color: color-mix(in srgb, var(--rk) 40%, var(--line)); }
@@ -1882,7 +1883,7 @@ button.ttl-chip.rk5[aria-pressed="true"] { background: linear-gradient(135deg, #
       </div>
       <button type="button" class="sq sq-av" id="btnProfile"><span id="avEmoji"></span><b class="newb" id="nwProfile" hidden></b></button>
     </div>
-    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.23</p></div>
+    <div class="brand"><h1 data-i18n="menu.title"></h1><p class="sub" data-i18n="menu.subtitle"></p><p class="ver" aria-hidden="true">v2.24</p></div>
     <button type="button" class="chip" id="menuDaily"></button>
     <button type="button" class="chip evchip" id="menuEvent" hidden></button>
     <button type="button" class="xpmini" id="menuXp"><span class="xp-lv" id="mxLv"></span><span class="xpbar"><i id="mxFill"></i></span><span class="xp-txt" id="mxTxt"></span></button>
@@ -4698,7 +4699,7 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
     var seen = {}, u = (Array.isArray(x.u) ? x.u : []).filter(function (id) { if (!IDS[id] || seen[id]) return false; seen[id] = 1; return true; }).sort();
     var s2 = {}, k = (Array.isArray(x.k) ? x.k : []).filter(function (e) { if (typeof e !== 'string' || !/^[A-Za-z0-9]{3,10}:[pdg]$/.test(e) || s2[e]) return false; s2[e] = 1; return true; }).slice(-40);
     var ts = Math.floor(Number(x.ts)); ts = isFinite(ts) && ts > 0 && ts < 4e12 ? ts : 0;
-    var ti = typeof x.ti === 'string' && u.indexOf(x.ti) >= 0 ? x.ti : '';          // título elegido: tiene que ser uno de los ya ganados. ts = cuándo se eligió (gana el más nuevo al sincronizar)
+    var ti = typeof x.ti === 'string' && (u.indexOf(x.ti) >= 0 || /^lv[1-8]$/.test(x.ti)) ? x.ti : '';          // título elegido: tiene que ser uno de los ya ganados. ts = cuándo se eligió (gana el más nuevo al sincronizar)
     var out = { c: c, u: u, k: k }; if (ti) out.ti = ti; if (ts) out.ts = ts;
     return out;
   }
@@ -7772,7 +7773,7 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
     "ach.title": "Logros",
     "ach.legend": "El color de cada logro dice qué tan difícil es, de menos a más:",
     "ach.rar.1": "Musgo", "ach.rar.2": "Mar", "ach.rar.3": "Brasa", "ach.rar.4": "Orquídea", "ach.rar.5": "Eclipse",
-    "ttl.label": "Título", "ttl.none": "Sin título", "ttl.hint": "Elegí uno de los que ganaste con tus logros: aparece en tu perfil y debajo de tu nombre al jugar.", "ttl.empty": "Todavía no ganaste logros. Cada logro que consigas te da un título para usar.",
+    "ttl.label": "Título", "ttl.none": "Sin título", "ttl.hint": "Elegí uno: los de logros que ganaste o el nombre de tu nivel. Aparece en tu perfil y debajo de tu nombre al jugar.", "ttl.empty": "Todavía no ganaste logros. Cada logro que consigas te da un título para usar.",
     "ach.sub": "Se ganan jugando. Cada tablero, cada jugada y cada día suman.",
     "ach.count": "{a} de {b} logros",
     "ach.new1": "Logro nuevo: {name}",
@@ -7866,6 +7867,7 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
     "sec.first": "¡Trofeo oculto! Mirá el ? en Logros.",
     "sec.note": "Hay más escondidos de los que parece. No todo se gana jugando bien.",
     "ach.all": "¡Completo!",
+    "ach.pct": "«{name}»: lo tiene el {p}% de los jugadores", "ach.pct0": "«{name}»: todavía no lo tiene nadie", "ach.pctBase": "sobre {n} jugadores",
     "ach.note": "Se guardan en tu perfil y viajan con tu cuenta. Sirven para motivar, no para competir. Los contadores de jugadas arrancan desde que se instaló esta versión.",
     "ach.g.board": "Tableros",
     "ach.g.tactic": "Jugadas",
@@ -7964,7 +7966,7 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
     "ach.title": "Achievements",
     "ach.legend": "A achievement's color shows how hard it is, from easiest to hardest:",
     "ach.rar.1": "Moss", "ach.rar.2": "Sea", "ach.rar.3": "Ember", "ach.rar.4": "Orchid", "ach.rar.5": "Eclipse",
-    "ttl.label": "Title", "ttl.none": "No title", "ttl.hint": "Pick one you earned with your achievements: it shows on your profile and under your name when you play.", "ttl.empty": "You haven't earned any achievements yet. Each one you get unlocks a title to use.",
+    "ttl.label": "Title", "ttl.none": "No title", "ttl.hint": "Pick one: an achievement you earned or one of your level names. It shows on your profile and under your name when you play.", "ttl.empty": "You haven't earned any achievements yet. Each one you get unlocks a title to use.",
     "ach.sub": "Earned by playing. Every board, every move and every day counts.",
     "ach.count": "{a} of {b} achievements",
     "ach.new1": "New achievement: {name}",
@@ -8058,6 +8060,7 @@ window.PENTE_PUZZLES = [{"id":"pv4eope","k":2,"r":["o.....x......",".x..........
     "sec.first": "Hidden trophy! Check the ? in Achievements.",
     "sec.note": "There are more hidden than you think. Not everything is won by playing well.",
     "ach.all": "Complete!",
+    "ach.pct": "\"{name}\": {p}% of players have it", "ach.pct0": "\"{name}\": nobody has it yet", "ach.pctBase": "out of {n} players",
     "ach.note": "Saved to your profile and synced with your account. For motivation, not competition. Move counters start from when this version was installed.",
     "ach.g.board": "Boards",
     "ach.g.tactic": "Moves",
@@ -12278,12 +12281,18 @@ window.NEON_BREAK = {
     if (JSON.stringify(nx) !== JSON.stringify(cur)) achSave(nx);
     achCheck();
   }
-  function achTitle(id) { return t('ach.' + id); }
+  /* Títulos de NIVEL (v2.24): lv1..lv8 son los nombres que te van tocando al subir (Primera ficha ... Leyenda del Pente). Se eligen como un título más. */
+  function isLv(id) { return /^lv[1-8]$/.test(id || ''); }
+  function lvTier(id) { return +String(id).slice(2); }
+  function titleKnown(id) { return !!(id && (ACH.IDS[id] || isLv(id))); }
+  function titleRank(id) { return isLv(id) ? [1, 1, 2, 2, 3, 3, 4, 5][lvTier(id) - 1] : ACH.rank(id); }   // el color: de verde a dorado según el tramo
+  function myLvTier() { return XP.titleIndex(XP.levelOf(myXp().t).level); }                              // el nivel REAL, no el modo "todo desbloqueado"
+  function achTitle(id) { return isLv(id) ? t('xp.title.' + lvTier(id)) : t('ach.' + id); }
   /* Título del perfil: uno de los logros ya ganados. Se guarda en el aparato y con las preferencias de la cuenta. */
-  function titleOk(id) { return !!(id && ACH.IDS[id] && ACH.clean(profile.stats && profile.stats.ach).u.indexOf(id) >= 0); }
+  function titleOk(id) { if (isLv(id)) return lvTier(id) <= myLvTier(); return !!(id && ACH.IDS[id] && ACH.clean(profile.stats && profile.stats.ach).u.indexOf(id) >= 0); }
   function bestTitle(c) { var b = '', r = -1; (c.u || []).forEach(function (id) { if (ACH.IDS[id] && ACH.rank(id) > r) { r = ACH.rank(id); b = id; } }); return b; }
   function curTitle() { var c = ACH.clean(profile.stats && profile.stats.ach); return c.ti || (c.ts ? '' : bestTitle(c)); }   // si nunca elegiste, se usa tu mejor título
-  function titleChip(id, tag) { var c = document.createElement(tag || 'span'); c.className = 'ttl-chip rk' + ACH.rank(id); c.textContent = achTitle(id); return c; }
+  function titleChip(id, tag) { var c = document.createElement(tag || 'span'); c.className = 'ttl-chip rk' + titleRank(id) + (isLv(id) ? ' lv' : ''); c.textContent = achTitle(id); return c; }
   function setTitle(id) {
     id = titleOk(id) ? id : ''; if (id === curTitle()) return;
     var c = ACH.clean(profile.stats && profile.stats.ach); c.ti = id; c.ts = Date.now(); if (!id) delete c.ti;
@@ -12291,11 +12300,12 @@ window.NEON_BREAK = {
   }
   function renderTitles() {
     var box = $('profTitles'); if (!box) return;
-    var u = ACH.clean(profile.stats && profile.stats.ach).u.slice().sort(function (a, b) { return ACH.rank(b) - ACH.rank(a) || achTitle(a).localeCompare(achTitle(b)); });
+    var u = ACH.clean(profile.stats && profile.stats.ach).u.slice(), mt = myLvTier(), li = 1; for (; li <= mt; li++) u.push('lv' + li);
+    u.sort(function (a, b) { return titleRank(b) - titleRank(a) || (isLv(b) - isLv(a)) || (isLv(a) ? lvTier(b) - lvTier(a) : achTitle(a).localeCompare(achTitle(b))); });
     box.innerHTML = ''; var cur = curTitle();
     var none = document.createElement('button'); none.type = 'button'; none.className = 'ttl-chip ttl-none'; none.textContent = t('ttl.none'); none.setAttribute('aria-pressed', String(!cur)); none.addEventListener('click', function () { setTitle(''); }); box.appendChild(none);
     u.forEach(function (id) { var b = titleChip(id, 'button'); b.type = 'button'; b.setAttribute('aria-pressed', String(id === cur)); b.addEventListener('click', function () { setTitle(id); }); box.appendChild(b); });
-    $('profTitleHint').textContent = u.length ? t('ttl.hint') : t('ttl.empty');
+    $('profTitleHint').textContent = t('ttl.hint');
   }
   function achDescOf(id) {                                         // descripción de un logro (la misma de la pantalla de Logros)
     var d = ACH.IDS[id]; if (!d) return ''; var f = d.fam, k = 'ach.d.' + (f.group === 'board' ? 'board' : f.id), v = t(k, { n: d.target, board: f.theme ? t('theme.' + f.theme) : '' });
@@ -12440,27 +12450,44 @@ window.NEON_BREAK = {
     var frac = next ? Math.min(1, f.value / next.n) : 1;
     return { f: f, done: done, next: next, top: top, shown: shown, frac: frac, full: !next, started: !!(done.length || f.value > 0) };
   }
+  /* Porcentaje de cuentas que tiene cada logro (v2.24): lo calcula el servidor (/ach-stats). Hasta que haya ACH_PCT_MIN cuentas con partidas no se muestra: con pocas, el número miente. */
+  var achPct = { n: 0, c: null, at: 0, busy: false }, ACH_PCT_MIN = 50;
+  function achPctReady() { return !!(achPct.c && achPct.n >= ACH_PCT_MIN); }
+  function achPctFmt(id) {
+    var k = achPct.c[id] | 0, p = 100 * k / achPct.n, s = k && p < 0.1 ? '<0.1' : p >= 10 ? String(Math.round(p)) : p.toFixed(1).replace(/\.0$/, '');
+    return window.I18n.getLang() === 'es' ? s.replace('.', ',') : s;
+  }
+  function achPctLine(id) {
+    if (!achPctReady() || !ACH.IDS[id]) return null;
+    return el('small', 'tr-pct', (achPct.c[id] | 0) ? t('ach.pct', { name: achTitle(id), p: achPctFmt(id) }) : t('ach.pct0', { name: achTitle(id) }));
+  }
+  function achPctLoad() {
+    var url = serverUrl(); if (!url || achPct.busy || (achPct.c && Date.now() - achPct.at < 600000)) return;
+    achPct.busy = true;
+    try { fetch(window.PenteNet.httpBase(url) + '/ach-stats').then(function (r) { return r.json(); }).then(function (j) { if (j && typeof j.n === 'number' && j.c && typeof j.c === 'object') { achPct.n = j.n; achPct.c = j.c; achPct.at = Date.now(); } }).catch(function () {}).then(function () { achPct.busy = false; var o = $('achOverlay'), o2 = $('secOverlay'); if (achPctReady() && o && o.classList.contains('open')) achRender(); if (achPctReady() && o2 && o2.classList.contains('open')) secRender(); }); } catch (e) { achPct.busy = false; }
+  }
   function achCard(a, soon) {
     var f = a.f, rk = ACH.rank(a.shown.id), medalRk = a.top ? ACH.rank(a.top.id) : rk;
     var card = el('div', 'tr-card' + (a.full ? ' full' : '') + (a.done.length ? ' has' : '') + (a.started ? '' : ' locked') + (soon ? ' soon' : '')); card.className += ' rk' + rk;
     var top = el('div', 'tr-top'); top.appendChild(mdl(a.top ? medalRk : rk, f.id, { size: soon ? 78 : 66, lock: !a.top }));
     var tx = el('div', 'tr-tx'), desc = t('ach.d.' + (f.group === 'board' ? 'board' : f.id), { n: a.shown.n, board: f.theme ? t('theme.' + f.theme) : '' });
     tx.appendChild(el('b', '', achTitle(a.shown.id))); tx.appendChild(el('small', '', desc)); top.appendChild(tx); card.appendChild(top);
-    if (f.hidden && !f.meta) return card;                           // un oculto ya descubierto: sin barra ni porcentaje
+    if (f.hidden && !f.meta) { var hp = achPctLine(a.shown.id); if (hp) card.appendChild(hp); return card; }       // un oculto ya descubierto: sin barra, solo cuánta gente lo tiene
     var bar = el('div', 'xpbar tr-bar'), fill = el('i'); fill.style.width = Math.round(100 * a.frac) + '%'; bar.appendChild(fill); card.appendChild(bar);
     var meta = el('div', 'tr-meta');
     if (a.next) { meta.appendChild(el('span', '', Math.min(f.value, a.next.n) + ' / ' + a.next.n)); meta.appendChild(el('span', '', soon ? t('ach.left', { n: Math.max(0, a.next.n - f.value) }) : Math.round(100 * a.frac) + '%')); }
     else { meta.appendChild(el('span', '', t('ach.all'))); meta.appendChild(el('span', '', '100%')); }
     card.appendChild(meta);
+    var pl = achPctLine(a.shown.id); if (pl) card.appendChild(pl);
     if (!soon && f.tiers.length > 1) {                              // los escalones de la familia, como medallitas (con el nombre al apoyar el dedo o el mouse)
-      var ti = el('div', 'tr-tiers'); f.tiers.forEach(function (x) { ti.appendChild(mdl(ACH.rank(x.id), f.id, { sm: true, lock: !x.done, title: achTitle(x.id) + (x.done ? ' ✓' : '') })); }); card.appendChild(ti);
+      var ti = el('div', 'tr-tiers'); f.tiers.forEach(function (x) { ti.appendChild(mdl(ACH.rank(x.id), f.id, { sm: true, lock: !x.done, title: achTitle(x.id) + (x.done ? ' ✓' : '') + (achPctReady() ? ' · ' + achPctFmt(x.id) + '%' : '') })); }); card.appendChild(ti);
     }
     return card;
   }
   function achRender() {
     mdlDefs(); secSync();
     var cur = ACH.clean(profile.stats && profile.stats.ach), prog = ACH.progress(cur, achCtx()).filter(function (f) { return !f.hidden; }), got = achCount(), tot = ACH.total(), host = $('achOverlay'), keep = host ? host.scrollTop : 0;
-    $('achSub').textContent = t('ach.count', { a: got, b: tot });
+    $('achSub').textContent = t('ach.count', { a: got, b: tot }) + (achPctReady() ? ' · ' + t('ach.pctBase', { n: achPct.n }) : '');
     $('achFill').style.width = Math.round(100 * got / tot) + '%';
     var box = $('achBody'); box.innerHTML = '';
     var fams = prog.map(achFam);
@@ -13973,7 +14000,7 @@ window.NEON_BREAK = {
       el.classList.toggle('offline', online.active && seatsOf(p).some(function (x) { return !online.connected[x]; }));
       var mine = !tut.active && !lab.active && ((ai.active && p === ai.human) || (online.active && !online.spectator && p === online.me));
       var pav = tut.active || lab.active ? '' : mine ? profile.avatar : ((online.active || online.spectator) && online.players !== 4 && online.avatars ? online.avatars[p] : '');
-      $('pname' + p).innerHTML = (pav ? avInline(pav, 24) + ' ' : '') + esc((names[p] || '…') + (online.active && online.me === p && online.players !== 4 ? ' ' + t('online.you') : '')) + (function (ti) { return ti && ACH.IDS[ti] ? '<small class="plvl ttl rk' + ACH.rank(ti) + '">' + esc(achTitle(ti)) + '</small>' : ''; })(tut.active || lab.active ? '' : mine ? curTitle() : ((online.active || online.spectator) && online.players !== 4 && online.titles ? online.titles[p] : '')) + (ai.active && !ai.four && !online.active && p === ai.bot && ai.level && ai.level !== 'goody' && !tut.active && !lab.active ? '<small class="plvl">' + esc(t('ai.' + ai.level)) + '</small>' : '');
+      $('pname' + p).innerHTML = (pav ? avInline(pav, 24) + ' ' : '') + esc((names[p] || '…') + (online.active && online.me === p && online.players !== 4 ? ' ' + t('online.you') : '')) + (function (ti) { return titleKnown(ti) ? '<small class="plvl ttl rk' + titleRank(ti) + '">' + esc(achTitle(ti)) + '</small>' : ''; })(tut.active || lab.active ? '' : mine ? curTitle() : ((online.active || online.spectator) && online.players !== 4 && online.titles ? online.titles[p] : '')) + (ai.active && !ai.four && !online.active && p === ai.bot && ai.level && ai.level !== 'goody' && !tut.active && !lab.active ? '<small class="plvl">' + esc(t('ai.' + ai.level)) + '</small>' : '');
       var tw = state.options.capturesToWin;
       $('caps' + p).innerHTML = tw > 20 ? '' : pips(state.captures[p], tw) + '<span>' + state.captures[p] + '/' + tw + '</span>';   // gomoku: sin capturas
     });
@@ -15910,9 +15937,9 @@ window.NEON_BREAK = {
   $('admUserForm').addEventListener('submit', function (e) { e.preventDefault(); admUserSet(true); });
   $('btnAdmUserOff').addEventListener('click', function () { admUserSet(false); });
   $('btnAdmin').addEventListener('click', admOpen);
-  $('btnAch').addEventListener('click', function () { achCheck(); achRender(); open('achOverlay'); });
+  $('btnAch').addEventListener('click', function () { achCheck(); achRender(); open('achOverlay'); achPctLoad(); });
   $('btnAchBack').addEventListener('click', function () { sxOpens++; if (sxOpens >= 15) sxFlag(['pp']); });
-  $('btnSec').addEventListener('click', function () { sxLoad().seen = true; sxSave(); secSync(); secRender(); open('secOverlay'); });
+  $('btnSec').addEventListener('click', function () { sxLoad().seen = true; sxSave(); secSync(); secRender(); open('secOverlay'); achPctLoad(); });
   $('btnSecBack').addEventListener('click', function () { achRender(); open('achOverlay'); });
   $('btnAchBack').addEventListener('click', function () { open('menuOverlay'); });
   $('btnAdmBack').addEventListener('click', function () { open('profileOverlay'); renderProfile(); });
@@ -16040,8 +16067,8 @@ window.NEON_BREAK = {
     $('pvStats').hidden = !!v.hidden; $('pvCharts').hidden = !!v.hidden; if (v.hidden) { $('pvStats').innerHTML = ''; $('pvGm').innerHTML = ''; $('pvGm').previousElementSibling.hidden = true; $('pvCharts').innerHTML = ''; } else { fillStats($('pvStats'), st); fillGm($('pvGm'), st); fillCharts($('pvCharts'), st); }
     $('pvNote').textContent = v.hidden ? t('pv.hidden') : has ? t('pv.note') : t('pv.noGames');
     var pt = $('pvTitle'), pa = ACH.clean(st.ach), pbox = $('pvAchBox'); pt.innerHTML = ''; pt.hidden = true; pbox.hidden = true; $('pvAch').innerHTML = '';
+    if (!v.hidden && pa.ti && !(isLv(pa.ti) && lvTier(pa.ti) > XP.titleIndex(XP.levelOf(v.xp || 0).level))) { pt.appendChild(titleChip(pa.ti)); pt.hidden = false; }   // un título de nivel que no te corresponde no se muestra
     if (!v.hidden && pa.u.length) {
-      if (pa.ti) { pt.appendChild(titleChip(pa.ti)); pt.hidden = false; }
       pa.u.slice().sort(function (a, b) { return ACH.rank(b) - ACH.rank(a) || achTitle(a).localeCompare(achTitle(b)); }).forEach(function (id) { $('pvAch').appendChild(titleChip(id)); });
       $('pvAchLbl').textContent = t('ach.count', { a: pa.u.length, b: ACH.total() }); pbox.hidden = false;
     }
